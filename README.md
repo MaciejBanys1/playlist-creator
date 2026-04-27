@@ -1,12 +1,13 @@
 # Playlist Creator
 
-Webowe MVP w Pythonie do analizy playlist Spotify. Aplikacja potrafi:
+Inteligentny asystent playlisty Spotify z analizą audio i rekomendacjami muzycznymi. Aplikacja pozwala na:
 
-- pobrać playlistę z konta Spotify po OAuth,
-- przyjąć ręcznie podane seedy w postaci kilku utworów,
-- zaproponować podobne piosenki na podstawie profilu audio,
-- wskazać utwory, które najmniej pasują do playlisty,
-- pokazać wizualizację średniego profilu playlisty i dystansów outlierów.
+- 🎵 Import playlist z konta Spotify poprzez OAuth
+- 🎯 Ręczne seedowanie kilkoma wybranymi utworami
+- 🤖 Inteligentne rekomendacje oparte na profilu audio
+- 📊 Identyfikacja utworów niepasujących do playlisty
+- 📈 Wizualizacja profilu audio i dystansów outlierów
+- ⚡ Lokalny reranking kandydatów z API Spotify
 
 ## Architektura
 
@@ -47,24 +48,19 @@ uvicorn backend.app.main:app --reload
 http://127.0.0.1:8000
 ```
 
-## Co już działa
+## Funkcjonalności
 
-- Spotify OAuth z cookie session po stronie backendu
-- import playlist użytkownika
-- wyszukiwanie utworów do ręcznego seedowania
-- pobieranie audio features dla playlist i seedów
-- scoring podobieństwa i wykrywanie outlierów lokalnie
-- pobieranie kandydatów z endpointu Spotify recommendations i ich lokalny reranking
+- ✅ Spotify OAuth z sesją cookie
+- ✅ Import i analiza playlist użytkownika
+- ✅ Wyszukiwanie i seedowanie utworów
+- ✅ Pobieranie i analiza audio features
+- ✅ Scoring podobieństwa i detekcja outlierów
+- ✅ Reranking rekomendacji Spotify w oparciu o profil playlisty
 
-## Ograniczenia obecnej wersji
+## Potencjalne ulepszenia
 
-- wykrywanie utworów niepasujących jest heurystyczne i oparte na dystansie od centroidu playlisty,
-- brak zapisu rekomendowanych utworów do nowej playlisty Spotify,
-- brak trwałej bazy danych i cache na dysku,
-- frontend jest celowo lekki, bez frameworka i bez testów UI.
-
-## Następne sensowne kroki
-
-1. Dodać zapis rekomendacji do nowej playlisty Spotify.
-2. Dodać cache audio features i wyników analizy.
-3. Rozszerzyć analizę o grupowanie playlisty na mikro-klastry i lepsze tłumaczenie outlierów.
+- Zapis rekomendowanych utworów bezpośrednio do nowej playlisty Spotify
+- Cache audio features i wyników analizy
+- Grupowanie playlisty na mikro-klastry dla lepszej analizy
+- Rozszerzona heurystyka detekcji outlierów
+- Dodanie testów jednostkowych i integracyjnych
