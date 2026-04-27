@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blur background-blur-left"></div>
+    <div class="background-blur background-blur-right"></div>
+
+    <main class="page-shell">
+        <section class="hero-card">
+            <p class="eyebrow">Spotify playlist intelligence</p>
+            <h1>Znajdź utwory pasujące do klimatu playlisty i wyłap te, które go psują.</h1>
+            <p class="lead">
+                Aplikacja analizuje cechy audio utworów, wylicza profil playlisty i na tej podstawie wskazuje podobne piosenki oraz odstające kawałki.
+            </p>
+            <div class="hero-actions">
+                <button id="connect-spotify" class="button button-primary">Połącz ze Spotify</button>
+                <button id="logout-spotify" class="button button-ghost">Wyloguj</button>
+            </div>
+            <p id="auth-status" class="status-line">Sprawdzanie statusu autoryzacji…</p>
+        </section>
+
+        <section class="grid-layout">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Tryb 1</p>
+                        <h2>Analiza playlisty</h2>
+                    </div>
+                    <button id="refresh-playlists" class="button button-ghost">Odśwież</button>
+                </div>
+
+                <label class="field-label" for="playlist-select">Wybierz playlistę ze swojego konta</label>
+                <select id="playlist-select" class="input"></select>
+                <button id="analyze-playlist" class="button button-primary button-block">Analizuj playlistę</button>
+
+                <div id="playlist-summary" class="summary-card empty-state">Wyniki analizy pojawią się tutaj.</div>
+
+                <div class="chart-card">
+                    <canvas id="profile-chart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <canvas id="outlier-chart"></canvas>
+                </div>
+
+                <div>
+                    <h3>Utwory, które najmniej pasują</h3>
+                    <ul id="outlier-list" class="result-list"></ul>
+                </div>
+
+                <div>
+                    <h3>Proponowane utwory do dodania</h3>
+                    <ul id="playlist-recommendations" class="result-list"></ul>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Tryb 2</p>
+                        <h2>Ręczne seedowanie</h2>
+                    </div>
+                </div>
+
+                <label class="field-label" for="track-query">Znajdź kilka utworów po nazwie lub artyście</label>
+                <div class="inline-form">
+                    <input id="track-query" class="input" type="text" placeholder="np. Moderat A New Error">
+                    <button id="search-tracks" class="button button-primary">Szukaj</button>
+                </div>
+
+                <div>
+                    <p class="field-label">Wybrane seedy</p>
+                    <div id="selected-seeds" class="chip-row"></div>
+                </div>
+
+                <button id="generate-recommendations" class="button button-primary button-block">Zaproponuj podobne utwory</button>
+
+                <div>
+                    <h3>Wyniki wyszukiwania</h3>
+                    <ul id="search-results" class="result-list compact-list"></ul>
+                </div>
+
+                <div class="summary-card" id="manual-summary">
+                    Dodaj od 1 do 5 utworów. Aplikacja zbuduje z nich profil brzmieniowy i zrerankuje kandydatów ze Spotify.
+                </div>
+
+                <div>
+                    <h3>Rekomendacje dla seedów</h3>
+                    <ul id="manual-recommendations" class="result-list"></ul>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>
